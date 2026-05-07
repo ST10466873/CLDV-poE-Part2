@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Booking.cs" />
+    <File Path="BookingController.cs" />
+    <File Path="CLDV part1/data/Event.cs" />
+    <File Path="EventEaseContext.cs" />
+    <File Path="Venue.cs" />
+    <File Path="VenueControllers.cs" />
+  </Folder>
+  <Project Path="CLDV part1/CLDV part1.csproj" />
+</Solution>

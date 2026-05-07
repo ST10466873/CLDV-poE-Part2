@@ -1,0 +1,47 @@
+﻿@model IEnumerable<CLDV6211_Part1.ViewModels.BookingViewModel>
+
+@{
+    ViewData["Title"] = "Consolidated Bookings";
+}
+
+<h2>Bookings Management</h2>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="searchString" class="form-control" placeholder="Search by Booking ID or Event Name..." />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+@if (TempData["Alert"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Alert"]
+    </div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Booking ID</th>
+            <th>Venue</th>
+            <th>Event</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Specialist</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BookingID</td>
+                <td>@item.VenueName</td>
+                <td>@item.EventName</td>
+                <td>@item.StartDate.ToShortDateString()</td>
+                <td>@item.EndDate.ToShortDateString()</td>
+                <td>@item.SpecialistName</td>
+            </tr>
+        }
+    </tbody>
+</table>
